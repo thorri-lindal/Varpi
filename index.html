@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Structure Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oi&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar" aria-label="Site header">
+      <div class="logo" aria-label="Logo">Varpi</div>
+    </header>
+
+    <main class="page">
+      <section class="builder" aria-label="Project structure builder">
+        <div class="builder-left">
+          <section class="panel section-block">
+            <div class="section-title-row">
+              <span class="step-badge">1</span>
+              <h2>Choose Mode</h2>
+            </div>
+            <div class="mode-grid" id="modeGrid">
+              <button class="mode-card mode-card-active" type="button" data-mode="templates">
+                <span class="eyebrow">Mode</span>
+                <span class="mode-title">Templates</span>
+                <p>Pick a proven project template and fine-tune modules.</p>
+              </button>
+              <button class="mode-card" type="button" data-mode="expert">
+                <span class="eyebrow">Mode</span>
+                <span class="mode-title">Expert Builder</span>
+                <p>Build your own structure with flexible blocks.</p>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel section-block">
+            <div class="section-title-row">
+              <span class="step-badge">2</span>
+              <h2>Project Details</h2>
+            </div>
+            <div class="details-card">
+              <label for="projectName">Project Name</label>
+              <input id="projectName" name="projectName" type="text" value="Sample" />
+              <label class="toggle-row" for="detailedFolders" id="detailedToggleRow">
+                <input id="detailedFolders" name="detailedFolders" type="checkbox" checked />
+                <span>Include detailed subfolders</span>
+              </label>
+              <div class="preset-tools">
+                <button class="ghost-btn" type="button" id="savePresetBtn">Save Preset</button>
+                <select id="presetSelect" aria-label="Load preset">
+                  <option value="">Load preset...</option>
+                </select>
+                <button class="ghost-btn" type="button" id="deletePresetBtn" disabled>Delete</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel section-block" id="templateSection">
+            <div class="section-title-row">
+              <span class="step-badge">3</span>
+              <h2>Select Template</h2>
+            </div>
+            <div class="template-grid" id="templateGrid"></div>
+          </section>
+
+          <section class="panel section-block hidden" id="expertSection">
+            <div class="section-title-row">
+              <span class="step-badge">3</span>
+              <h2>Expert Builder</h2>
+            </div>
+            <div class="expert-toolbar">
+              <button class="ghost-btn" type="button" id="expertLoadTemplateBtn">Load Template</button>
+              <button class="ghost-btn" type="button" id="expertAddRootBtn">Add Folder</button>
+              <button class="ghost-btn" type="button" id="expertNumberRootBtn">01 Number root items</button>
+            </div>
+            <div class="expert-list" id="expertBlockList" aria-label="Expert folder blocks"></div>
+          </section>
+        </div>
+
+        <aside class="builder-right" aria-label="Live preview">
+          <div class="preview-card">
+            <div class="preview-head">
+              <h2>Live Preview</h2>
+            </div>
+            <div class="preview-body" id="previewTree"></div>
+          </div>
+
+          <button class="download-btn" type="button" id="downloadBtn">Download Structure</button>
+        </aside>
+      </section>
+
+      <div class="mobile-download" id="mobileDownloadWrap">
+        <button class="download-btn" type="button" id="downloadBtnMobile">Download Structure</button>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="./script.js"></script>
+  </body>
+</html>
