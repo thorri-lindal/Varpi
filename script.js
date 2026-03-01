@@ -771,10 +771,10 @@ function renderExpertBuilder() {
 
   expertBlockList.innerHTML = state.expertBlocks
     .map((block, index) => {
-      const margin = Math.max(0, block.level) * 1.25;
+      const level = Math.max(0, block.level);
       const hue = (block.level * 46) % 360;
       return `
-        <div class="expert-row" data-index="${index}" style="margin-left:${margin}rem; --indent-hue:${hue}">
+        <div class="expert-row" data-index="${index}" style="--level:${level}; --indent-hue:${hue}">
           <span class="expert-row-grip" aria-hidden="true">⋮⋮</span>
           <span class="expert-row-icon" aria-hidden="true">📁</span>
           <input class="expert-row-name" type="text" data-index="${index}" value="${escapeHtml(block.name)}" />
